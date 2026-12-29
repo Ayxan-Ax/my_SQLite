@@ -1,4 +1,5 @@
-import { readFileSync } from 'fs'
+import { readFileSync , writeFileSync} from 'fs'
+
 
 export type Row = Record<string,string>;
 
@@ -33,4 +34,10 @@ export function readCsv(path: string){
         return Object.fromEntries(header.map((key,i)=> [key,cells[i] ?? ""]));
     })
     return{header,rows};
+}
+
+export function writeCsv(path: string, header: string[], rows: Row[]) {
+  const escape = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+  const lines = [header, ...rows.map((row) => header.map((k) => row[k] ?? ""))];
+  writeFileSync(path, lines.map((l) => l.map(escape).join(",")).join("\n") + "\n");
 }
