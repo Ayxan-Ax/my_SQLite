@@ -11,11 +11,19 @@ console.table(result);
 const file = "data/students.csv";
 const show = () => console.table(new MySqliteRequest().from(file).run());
 
-new MySqliteRequest().insert(file).values({ name: "Dan", grade: "C", city: "Baku" }).run();
-show();
+console.table(
+  new MySqliteRequest()
+    .from("data/students.csv")
+    .select("name", "course_name")
+    .join("course_id", "data/courses.csv", "id")
+    .where("grade", "A")
+    .run()
+);
 
-new MySqliteRequest().update(file).set("grade", "A").where("name", "Dan").run();
-show();
-
-new MySqliteRequest().delete().from(file).where("name", "Dan").run();
-show();
+console.table(
+  new MySqliteRequest()
+    .from("data/students.csv")
+    .select("name", "city")
+    .order_by("name", "DESC")
+    .run()
+);

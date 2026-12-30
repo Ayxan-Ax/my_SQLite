@@ -1,4 +1,4 @@
-name,grade,city
-Alice,A,Baku
-Bob,B,Ganja
-Carol,A,"Sheki, AZ"
+name,grade,city,course_id
+Alice,A,Baku,1
+Bob,B,Ganja,2
+Carol,A,"Sheki, AZ",1
